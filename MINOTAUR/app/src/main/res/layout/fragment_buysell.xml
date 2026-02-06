@@ -1,0 +1,152 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp"
+    android:background="@android:color/white">
+
+    <!-- Header -->
+    <TextView
+        android:id="@+id/tvBuyingPower"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Buying Power: ₹100000"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:textColor="@android:color/black"
+        android:paddingBottom="12dp"/>
+
+    <!-- Order Lot & Price -->
+    <LinearLayout
+        android:orientation="horizontal"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:layout_marginBottom="12dp">
+
+        <EditText
+            android:id="@+id/etLot"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:hint="Lot"
+            android:padding="8dp"
+            android:background="@android:drawable/edit_text"
+            android:inputType="number"/>
+
+        <Space
+            android:layout_width="8dp"
+            android:layout_height="wrap_content"/>
+
+        <EditText
+            android:id="@+id/etPrice"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:hint="Price"
+            android:padding="8dp"
+            android:background="@android:drawable/edit_text"
+            android:inputType="numberDecimal"/>
+    </LinearLayout>
+
+    <!-- Quick Percentage Buttons -->
+    <LinearLayout
+        android:orientation="horizontal"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:layout_marginBottom="16dp">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn25"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="wrap_content"
+            android:text="25%"
+            app:cornerRadius="12dp"
+            android:background="#2E86DE"
+            app:strokeWidth="2dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn50"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="wrap_content"
+            android:text="50%"
+            app:cornerRadius="12dp"
+            android:background="#2E86DE"
+            app:strokeWidth="2dp"
+            android:layout_marginStart="8dp"/>
+    </LinearLayout>
+
+    <!-- Another row for 75% / 100% -->
+    <LinearLayout
+        android:orientation="horizontal"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:layout_marginBottom="16dp">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn75"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="wrap_content"
+            android:text="75%"
+            app:cornerRadius="12dp"
+            android:background="#2E86DE"
+            app:strokeWidth="2dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn100"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="wrap_content"
+            android:text="100%"
+            app:cornerRadius="12dp"
+            android:background="#2E86DE"
+            app:strokeWidth="2dp"
+            android:layout_marginStart="8dp"/>
+    </LinearLayout>
+
+    <!-- Order Book -->
+    <TableLayout
+        android:id="@+id/tableOrderBook"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:stretchColumns="*"
+        android:background="@android:color/darker_gray"
+        android:layout_marginBottom="16dp">
+
+        <TableRow android:background="@android:color/white">
+            <TextView android:text="LOT" android:textStyle="bold" android:padding="6dp"/>
+            <TextView android:text="BID" android:textStyle="bold" android:padding="6dp"/>
+            <TextView android:text="ASK" android:textStyle="bold" android:padding="6dp"/>
+        </TableRow>
+    </TableLayout>
+
+    <!-- Action Buttons -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnBuy"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="BUY"
+        android:textColor="@android:color/white"
+        app:cornerRadius="16dp"
+        android:background="#2E86DE"
+        android:layout_marginBottom="8dp"/>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnSell"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="SELL"
+        android:textColor="@android:color/white"
+        app:cornerRadius="16dp"
+        android:background="#2E86DE"/>
+</LinearLayout>

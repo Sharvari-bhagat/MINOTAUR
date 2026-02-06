@@ -1,0 +1,17 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24"
+    android:tint="?attr/colorControlNormal">
+
+    <!-- Circle background -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M0,0h24v24h-24z"/>
+
+    <!-- Arrow down -->
+    <path
+        android:fillColor="@android:color/black"
+        android:pathData="M5,20h14v-2H5v2zm7-18L5.33,9h3.67v4h6V9h3.67L12,2z"/>
+</vector>

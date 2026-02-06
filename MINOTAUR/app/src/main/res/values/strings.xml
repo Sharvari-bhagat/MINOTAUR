@@ -1,0 +1,29 @@
+<resources>
+    <string name="app_name">MINOTAUR</string>
+
+    <!-- Drawer -->
+    <string name="navigation_drawer_open">Open navigation drawer</string>
+    <string name="navigation_drawer_close">Close navigation drawer</string>
+    <string name="nav_header_title">Android Studio</string>
+    <string name="nav_header_subtitle">android.studio@android.com</string>
+    <string name="nav_header_desc">Navigation header</string>
+    <string name="action_settings">Settings</string>
+
+    <!-- Menu -->
+    <string name="menu_signup">Sign Up</string>
+    <string name="menu_login">Login</string>
+    <string name="menu_home">Home</string>
+    <string name="menu_stockchart">Stock Chart</string>
+    <string name="menu_calculator">Calculator</string>
+    <string name="menu_profile">Profile</string>
+    <string name="menu_stocklist">Stock List</string>
+
+
+    <!-- API -->
+    <string name="alpha_vantage_key">7Y7ZTZ0IETUZK87P</string>
+
+    <!-- Profile -->
+    <string name="update_profile">Update Profile</string>
+    <string name="receive_crypto">Receive Crypto</string>
+    <string name="send_to_bank">Send to Bank</string>
+</resources>

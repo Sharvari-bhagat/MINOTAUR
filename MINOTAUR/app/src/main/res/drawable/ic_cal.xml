@@ -1,0 +1,31 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+
+    <!-- Outer rectangle (calculator body) -->
+    <path
+        android:fillColor="#000000"
+        android:pathData="M6,2h12a2,2 0 0,1 2,2v16a2,2 0 0,1 -2,2H6a2,2 0 0,1 -2,-2V4a2,2 0 0,1 2,-2zM6,4v16h12V4H6z"/>
+
+    <!-- Screen area -->
+    <path
+        android:fillColor="#4CAF50"
+        android:pathData="M8,5h8v4H8z"/>
+
+    <!-- Buttons row 1 -->
+    <path android:fillColor="#000000" android:pathData="M8,11h2v2H8z"/>
+    <path android:fillColor="#000000" android:pathData="M11,11h2v2h-2z"/>
+    <path android:fillColor="#000000" android:pathData="M14,11h2v2h-2z"/>
+
+    <!-- Buttons row 2 -->
+    <path android:fillColor="#000000" android:pathData="M8,14h2v2H8z"/>
+    <path android:fillColor="#000000" android:pathData="M11,14h2v2h-2z"/>
+    <path android:fillColor="#000000" android:pathData="M14,14h2v2h-2z"/>
+
+    <!-- Buttons row 3 -->
+    <path android:fillColor="#000000" android:pathData="M8,17h2v2H8z"/>
+    <path android:fillColor="#000000" android:pathData="M11,17h2v2h-2z"/>
+    <path android:fillColor="#000000" android:pathData="M14,17h2v2h-2z"/>
+</vector>

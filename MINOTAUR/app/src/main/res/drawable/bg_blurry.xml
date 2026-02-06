@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Base gradient background -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="45"
+                android:startColor="#E0F7FA"
+                android:centerColor="#E1BEE7"
+                android:endColor="#BBDEFB"
+                android:type="linear"/>
+        </shape>
+    </item>
+
+    <!-- Overlay with blur-like softness (light white translucent layer) -->
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#40FFFFFF"/> <!-- semi-transparent white -->
+        </shape>
+    </item>
+
+</layer-list>

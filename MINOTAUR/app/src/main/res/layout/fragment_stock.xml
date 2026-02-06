@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#121212">
+
+    <!-- Toolbar -->
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="#9C27B0"
+        app:title="Stock Chart"
+        app:titleTextColor="@android:color/white" />
+
+    <!-- Content Area -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:padding="16dp"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- Stock Price Section -->
+            <TextView
+                android:id="@+id/currentPrice"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="100.00 USD"
+                android:textSize="28sp"
+                android:textStyle="bold"
+                android:textColor="@android:color/white" />
+
+            <TextView
+                android:id="@+id/priceChange"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="+0.50 (0.5%)"
+                android:textSize="16sp"
+                android:textColor="#00C853" />
+
+            <!-- Chart -->
+            <com.github.mikephil.charting.charts.LineChart
+                android:id="@+id/stockChart"
+                android:layout_width="match_parent"
+                android:layout_height="250dp"
+                android:layout_marginTop="16dp"
+                android:background="#1E1E1E" />
+
+            <!-- Time Range Buttons -->
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <Button android:id="@+id/btn1D" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="1D" android:layout_marginEnd="8dp"/>
+                    <Button android:id="@+id/btn5D" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="5D" android:layout_marginEnd="8dp"/>
+                    <Button android:id="@+id/btn1M" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="1M" android:layout_marginEnd="8dp"/>
+                    <Button android:id="@+id/btn1Y" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="1Y" android:layout_marginEnd="8dp"/>
+                    <Button android:id="@+id/btn5Y" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="5Y" android:layout_marginEnd="8dp"/>
+                    <Button android:id="@+id/btnMax" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Max"/>
+                </LinearLayout>
+            </HorizontalScrollView>
+
+            <!-- Stats Section -->
+            <GridLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:columnCount="2"
+                android:padding="16dp"
+                android:layout_marginTop="16dp">
+
+                <TextView android:text="Open" android:textColor="@android:color/white"/>
+                <TextView android:id="@+id/openValue" android:text="100.00" android:textColor="@android:color/white"/>
+
+                <TextView android:text="High" android:textColor="@android:color/white"/>
+                <TextView android:id="@+id/highValue" android:text="105.00" android:textColor="@android:color/white"/>
+
+                <TextView android:text="Low" android:textColor="@android:color/white"/>
+                <TextView android:id="@+id/lowValue" android:text="95.00" android:textColor="@android:color/white"/>
+
+                <TextView android:text="Volume" android:textColor="@android:color/white"/>
+                <TextView android:id="@+id/volumeValue" android:text="38.4K" android:textColor="@android:color/white"/>
+            </GridLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

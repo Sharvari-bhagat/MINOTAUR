@@ -1,0 +1,18 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="100dp"
+    android:viewportWidth="200"
+    android:viewportHeight="100">
+
+    <!-- Background -->
+    <path
+        android:fillColor="#F5F6FA"
+        android:pathData="M0,0h200v100h-200z"/>
+
+    <!-- Graph Line -->
+    <path
+        android:strokeColor="#673AB7"
+        android:strokeWidth="4"
+        android:fillColor="@android:color/transparent"
+        android:pathData="M10,70 L50,60 L90,65 L130,55 L170,60 L200,50"/>
+</vector>

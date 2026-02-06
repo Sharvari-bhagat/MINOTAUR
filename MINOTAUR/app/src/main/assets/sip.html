@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>SIP Calculator</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <style>
+        * {
+          box-sizing: border-box;
+        }
+        body {
+          background: #fff;
+          min-height: 100vh;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-family: 'Segoe UI', Arial, sans-serif;
+          color: #3c3c6d;
+          padding: 20px;
+        }
+        .container {
+          max-width: 460px;
+          width: 100%;
+          background: #f9f9ff;
+          border-radius: 20px;
+          padding: 32px 28px;
+          box-shadow: 0 8px 28px rgba(99,94,217,0.15);
+          border: 1px solid #d1d2f4;
+          text-align: center;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          transition: box-shadow 0.25s;
+        }
+        .container:hover {
+          box-shadow: 0 10px 40px rgba(99,94,217,0.25);
+        }
+        .header-icon {
+          font-size: 2.8em;
+          background: linear-gradient(120deg,#c7edfc 50%,#dbdafe 100%);
+          border-radius: 50%;
+          padding: 16px 20px;
+          color: #4763ff;
+          margin-bottom: 12px;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+        }
+        .header h1 {
+          font-size: 26px;
+          font-weight: 800;
+          background: linear-gradient(120deg, #6153f2, #8a6bf1);
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          margin: 0 0 12px 0;
+          letter-spacing: 0.02em;
+        }
+        .header p {
+          color: #7a7a9c;
+          font-size: 15px;
+          font-weight: 500;
+          margin: 0 0 24px 0;
+        }
+        .form-group {
+          margin-bottom: 18px;
+          text-align: left;
+          width: 100%;
+        }
+        label {
+          display: block;
+          color: #555785;
+          font-weight: 600;
+          margin-bottom: 6px;
+          font-size: 14px;
+        }
+
+        /* ✅ Fixed input styles */
+        input, select {
+          width: 100%;
+          padding: 11px 14px;
+          background: #eef0ff;
+          border: 1.4px solid #b7bce6;
+          border-radius: 12px;
+          font-size: 15.5px;
+          line-height: 1.4;
+          color: #3c3c6d;
+          appearance: none;
+          -moz-appearance: none;
+          -webkit-appearance: none;
+          transition: border-color 0.25s, box-shadow 0.20s;
+        }
+        /* remove arrows from number input */
+        input[type=number]::-webkit-inner-spin-button,
+        input[type=number]::-webkit-outer-spin-button {
+          -webkit-appearance: none;
+          margin: 0;
+        }
+        input[type=number] {
+          -moz-appearance: textfield;
+        }
+        input:focus, select:focus {
+          outline: none;
+          border-color: #6153f2;
+          box-shadow: 0 0 0 4px #cdc7ffcc;
+        }
+
+        .calculate-btn {
+          width: 100%;
+          padding: 16px;
+          background: linear-gradient(120deg, #5849f2 40%, #866ef8 100%);
+          border: none;
+          border-radius: 12px;
+          color: white;
+          font-size: 18px;
+          font-weight: 700;
+          cursor: pointer;
+          transition: background 0.35s ease, box-shadow 0.3s ease;
+          box-shadow: 0 3px 18px rgba(88,73,242,0.32);
+          letter-spacing: 0.017em;
+          margin-top: 10px;
+        }
+        .calculate-btn:hover {
+          background: linear-gradient(120deg, #4b3de2 40%, #6f5af2 100%);
+          box-shadow: 0 6px 30px rgba(75,61,255,0.42);
+          transform: translateY(-2px);
+        }
+        .calculate-btn:active {
+          transform: translateY(0);
+          box-shadow: 0 3px 18px rgba(88,73,242,0.32);
+        }
+        .result {
+          margin-top: 28px;
+          padding: 20px;
+          background: #eef0ff;
+          border: 1px solid #d0d3f2;
+          border-radius: 16px;
+          display: none;
+          box-shadow: 0 3px 14px rgba(151,148,233,0.18);
+          animation: slideUp 0.5s ease-out;
+          width: 100%;
+          text-align: left;
+        }
+        @keyframes slideUp {
+          from { opacity: 0; transform: translateY(18px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+        .result-item {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          padding: 12px 0;
+          border-bottom: 1px solid #cdcfff;
+        }
+        .result-item:last-child { border-bottom: none; }
+        .result-label {
+          color: #6a6ac0;
+          font-size: 14px;
+          font-weight: 600;
+          display: flex;
+          align-items: center;
+          gap: 8px;
+        }
+        .result-value {
+          font-size: 18px;
+          font-weight: 800;
+          color: #5849f2;
+        }
+        .future-value { color: #22c55e; }
+        .invested { color: #5849f2; }
+        .gains { color: #e49100; }
+        @media (max-width: 600px) {
+          .container { margin: 10px; padding: 20px; max-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <span class="header-icon">💰</span>
+        <h1>SIP Calculator</h1>
+    </div>
+    <p>Plan your systematic investment plan and grow your wealth</p>
+
+    <form id="sipForm" autocomplete="off" onsubmit="event.preventDefault(); calculateSIP();">
+        <div class="form-group">
+            <label for="monthlyInvestment">Monthly SIP (₹)</label>
+            <input id="monthlyInvestment" type="number" value="5000" min="500" step="500">
+        </div>
+        <div class="form-group">
+            <label for="expectedReturn">Expected Return (%)</label>
+            <input id="expectedReturn" type="number" value="12" step="0.1" min="1" max="30">
+        </div>
+        <div class="form-group">
+            <label for="tenure">Tenure (Years)</label>
+            <input id="tenure" type="number" value="10" min="1" max="40">
+        </div>
+        <button type="button" class="calculate-btn" onclick="calculateSIP()">Calculate Returns</button>
+    </form>
+
+    <div id="result" class="result">
+        <div class="result-item">
+            <span class="result-label">🎯 Future Value</span>
+            <span class="result-value future-value" id="futureValue">₹ 0</span>
+        </div>
+        <div class="result-item">
+            <span class="result-label">💵 Total Invested</span>
+            <span class="result-value invested" id="totalInvested">₹ 0</span>
+        </div>
+        <div class="result-item">
+            <span class="result-label">💎 Total Gains</span>
+            <span class="result-value gains" id="totalGains">₹ 0</span>
+        </div>
+    </div>
+</div>
+
+<script>
+    function formatCurrency(amount) {
+      return new Intl.NumberFormat('en-IN', {
+        style: 'currency',
+        currency: 'INR',
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 0,
+      }).format(amount);
+    }
+    function calculateSIP() {
+      const monthlyInvestment = parseFloat(document.getElementById('monthlyInvestment').value) || 0;
+      const expectedReturn = parseFloat(document.getElementById('expectedReturn').value) || 0;
+      const tenure = parseFloat(document.getElementById('tenure').value) || 0;
+
+      if (monthlyInvestment <= 0 || expectedReturn <= 0 || tenure <= 0) {
+        alert('Please enter valid positive values for all fields.');
+        return;
+      }
+      const P = monthlyInvestment;
+      const R = expectedReturn / 100;
+      const n = 12;
+      const months = tenure * 12;
+      const monthlyRate = R / n;
+      const factor = Math.pow(1 + monthlyRate, months);
+      const futureValue = P * ((factor - 1) / monthlyRate) * (1 + monthlyRate);
+      const totalInvested = P * months;
+      const totalGains = futureValue - totalInvested;
+
+      document.getElementById('futureValue').textContent = formatCurrency(futureValue);
+      document.getElementById('totalInvested').textContent = formatCurrency(totalInvested);
+      document.getElementById('totalGains').textContent = formatCurrency(totalGains);
+
+      document.getElementById('result').style.display = 'block';
+    }
+    document.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') { calculateSIP(); }
+    });
+    document.querySelectorAll('input').forEach(input => {
+      input.addEventListener('input', function() {
+        if (document.getElementById('result').style.display === 'block') {
+          calculateSIP();
+        }
+      });
+    });
+</script>
+</body>
+</html>

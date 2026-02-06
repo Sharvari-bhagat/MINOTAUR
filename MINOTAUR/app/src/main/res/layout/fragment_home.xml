@@ -1,0 +1,770 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFFFFF">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:layout_width="60dp"
+                android:layout_height="60dp"
+                android:src="@drawable/bull_logo"
+                android:contentDescription="Logo" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingStart="10dp">
+
+                <TextView
+                    android:id="@+id/textHome"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text=" MINOTAUR"
+                    android:textColor="#000000"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="AUM ₹2,167.30 cr. | 131 Schemes | 17Yrs"
+                    android:textSize="14sp"
+                    android:textColor="#666666" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/textDescription"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="Renowned for their innovative approach to delivering investment solutions..."
+            android:textColor="#444444"
+            android:textSize="14sp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="Schemes"
+            android:textStyle="bold"
+            android:textSize="16sp"
+            android:textColor="#000000" />
+
+        <TableLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:stretchColumns="1,2,3,4"
+            android:shrinkColumns="1,2,3,4"
+            android:background="#FFFFFF"
+            android:divider="@android:color/darker_gray"
+            android:showDividers="middle">
+
+            <!-- Header Row -->
+            <TableRow
+                android:background="#F5F5F5"
+                android:padding="4dp">
+
+                <TextView
+                    android:text="Fund Name"
+                    android:textStyle="bold"
+                    android:textColor="#000000"
+                    android:textSize="12sp"
+                    android:padding="2dp"/>
+
+                <TextView
+                    android:text="Ratings"
+                    android:textStyle="bold"
+                    android:textColor="#000000"
+                    android:textSize="12sp"
+                    android:gravity="center"
+                    android:padding="2dp"/>
+
+                <TextView
+                    android:text="Risk"
+                    android:textStyle="bold"
+                    android:textColor="#000000"
+                    android:textSize="12sp"
+                    android:gravity="center"
+                    android:padding="2dp"/>
+
+                <TextView
+                    android:text="3Y Ret."
+                    android:textStyle="bold"
+                    android:textColor="#000000"
+                    android:textSize="12sp"
+                    android:gravity="center"
+                    android:padding="2dp"/>
+
+                <TextView
+                    android:text="AUM"
+                    android:textStyle="bold"
+                    android:textColor="#000000"
+                    android:textSize="12sp"
+                    android:gravity="center"
+                    android:padding="2dp"/>
+            </TableRow>
+
+            <!-- Row 1 -->
+            <TableRow android:padding="4dp">
+                <TextView
+                    android:text="AAPL"
+                    android:textColor="#000000"
+                    android:textSize="12sp"
+                    android:padding="2dp"/>
+
+                <TextView
+                    android:text="0.5 ★"
+                    android:textSize="12sp"
+                    android:gravity="center"
+                    android:padding="2dp"/>
+
+                <TextView
+                    android:text="Very High"
+                    android:textSize="12sp"
+                    android:gravity="center"
+                    android:padding="2dp"/>
+
+                <TextView
+                    android:text="18%"
+                    android:textSize="12sp"
+                    android:gravity="center"
+                    android:padding="2dp"/>
+
+                <TextView
+                    android:text="₹765 cr."
+                    android:textSize="12sp"
+                    android:gravity="center"
+                    android:padding="2dp"/>
+            </TableRow>
+
+            <!-- Row 2 -->
+            <TableRow android:padding="4dp">
+                <TextView
+                    android:text="GOOGL"
+                    android:textColor="#000000"
+                    android:textSize="12sp"
+                    android:padding="2dp"/>
+
+                <TextView
+                    android:text="0.5 ★"
+                    android:textSize="12sp"
+                    android:gravity="center"
+                    android:padding="2dp"/>
+
+                <TextView
+                    android:text="Very High"
+                    android:textSize="12sp"
+                    android:gravity="center"
+                    android:padding="2dp"/>
+
+                <TextView
+                    android:text="5%"
+                    android:textSize="12sp"
+                    android:gravity="center"
+                    android:padding="2dp"/>
+
+                <TextView
+                    android:text="₹59.59 cr."
+                    android:textSize="12sp"
+                    android:gravity="center"
+                    android:padding="2dp"/>
+            </TableRow>
+
+            <!-- Row 3 -->
+            <TableRow android:padding="4dp">
+                <TextView
+                    android:text="ORCL"
+                    android:textColor="#000000"
+                    android:textSize="12sp"
+                    android:padding="2dp"/>
+
+                <TextView
+                    android:text="0.5 ★"
+                    android:textSize="12sp"
+                    android:gravity="center"
+                    android:padding="2dp"/>
+
+                <TextView
+                    android:text="Very High"
+                    android:textSize="12sp"
+                    android:gravity="center"
+                    android:padding="2dp"/>
+
+                <TextView
+                    android:text="10.34%"
+                    android:textSize="12sp"
+                    android:gravity="center"
+                    android:padding="2dp"/>
+
+                <TextView
+                    android:text="₹34 cr."
+                    android:textSize="12sp"
+                    android:gravity="center"
+                    android:padding="2dp"/>
+            </TableRow>
+            <TableRow android:padding="4dp">
+                <TextView
+                    android:text="CSCO"
+                    android:textColor="#000000"
+                    android:textSize="12sp"
+                    android:padding="2dp"/>
+
+                <TextView
+                    android:text="0.5 ★"
+                    android:textSize="12sp"
+                    android:gravity="center"
+                    android:padding="2dp"/>
+
+                <TextView
+                    android:text="Very High"
+                    android:textSize="12sp"
+                    android:gravity="center"
+                    android:padding="2dp"/>
+
+                <TextView
+                    android:text="17.78%"
+                    android:textSize="12sp"
+                    android:gravity="center"
+                    android:padding="2dp"/>
+
+                <TextView
+                    android:text="₹59.59 cr."
+                    android:textSize="12sp"
+                    android:gravity="center"
+                    android:padding="2dp"/>
+            </TableRow>
+            <TableRow android:padding="4dp">
+                <TextView
+                    android:text="T"
+                    android:textColor="#000000"
+                    android:textSize="12sp"
+                    android:padding="2dp"/>
+
+                <TextView
+                    android:text="0.3 ★"
+                    android:textSize="12sp"
+                    android:gravity="center"
+                    android:padding="2dp"/>
+
+                <TextView
+                    android:text="Very High"
+                    android:textSize="12sp"
+                    android:gravity="center"
+                    android:padding="2dp"/>
+
+                <TextView
+                    android:text="17.78%"
+                    android:textSize="12sp"
+                    android:gravity="center"
+                    android:padding="2dp"/>
+
+                <TextView
+                    android:text="₹39.59 cr."
+                    android:textSize="12sp"
+                    android:gravity="center"
+                    android:padding="2dp"/>
+            </TableRow>
+            <TableRow android:padding="4dp">
+                <TextView
+                    android:text="META"
+                    android:textColor="#000000"
+                    android:textSize="12sp"
+                    android:padding="2dp"/>
+
+                <TextView
+                    android:text="0.4 ★"
+                    android:textSize="12sp"
+                    android:gravity="center"
+                    android:padding="2dp"/>
+
+                <TextView
+                    android:text="Very High"
+                    android:textSize="12sp"
+                    android:gravity="center"
+                    android:padding="2dp"/>
+
+                <TextView
+                    android:text="17.78%"
+                    android:textSize="12sp"
+                    android:gravity="center"
+                    android:padding="2dp"/>
+
+                <TextView
+                    android:text="₹327cr."
+                    android:textSize="12sp"
+                    android:gravity="center"
+                    android:padding="2dp"/>
+            </TableRow>
+            <TableRow android:padding="4dp">
+                <TextView
+                    android:text="INTC"
+                    android:textColor="#000000"
+                    android:textSize="12sp"
+                    android:padding="2dp"/>
+
+                <TextView
+                    android:text="0.1 ★"
+                    android:textSize="12sp"
+                    android:gravity="center"
+                    android:padding="2dp"/>
+
+                <TextView
+                    android:text="Very High"
+                    android:textSize="12sp"
+                    android:gravity="center"
+                    android:padding="2dp"/>
+
+                <TextView
+                    android:text="10.78%"
+                    android:textSize="12sp"
+                    android:gravity="center"
+                    android:padding="2dp"/>
+
+                <TextView
+                    android:text="₹5 cr."
+                    android:textSize="12sp"
+                    android:gravity="center"
+                    android:padding="2dp"/>
+            </TableRow>
+            <TableRow android:padding="4dp">
+                <TextView
+                    android:text="BABA"
+                    android:textColor="#000000"
+                    android:textSize="12sp"
+                    android:padding="2dp"/>
+
+                <TextView
+                    android:text="0.2★"
+                    android:textSize="12sp"
+                    android:gravity="center"
+                    android:padding="2dp"/>
+
+                <TextView
+                    android:text="Very High"
+                    android:textSize="12sp"
+                    android:gravity="center"
+                    android:padding="2dp"/>
+
+                <TextView
+                    android:text="12.78%"
+                    android:textSize="12sp"
+                    android:gravity="center"
+                    android:padding="2dp"/>
+
+                <TextView
+                    android:text="₹9.59 cr."
+                    android:textSize="12sp"
+                    android:gravity="center"
+                    android:padding="2dp"/>
+            </TableRow>
+            <TableRow android:padding="4dp">
+                <TextView
+                    android:text="NFLX"
+                    android:textColor="#000000"
+                    android:textSize="12sp"
+                    android:padding="2dp"/>
+
+                <TextView
+                    android:text="0.5 ★"
+                    android:textSize="12sp"
+                    android:gravity="center"
+                    android:padding="2dp"/>
+
+                <TextView
+                    android:text="Very High"
+                    android:textSize="12sp"
+                    android:gravity="center"
+                    android:padding="2dp"/>
+
+                <TextView
+                    android:text="17.78%"
+                    android:textSize="12sp"
+                    android:gravity="center"
+                    android:padding="2dp"/>
+
+                <TextView
+                    android:text="₹89 cr."
+                    android:textSize="12sp"
+                    android:gravity="center"
+                    android:padding="2dp"/>
+            </TableRow>
+            <TableRow android:padding="4dp">
+                <TextView
+                    android:text="TSLA"
+                    android:textColor="#000000"
+                    android:textSize="12sp"
+                    android:padding="2dp"/>
+
+                <TextView
+                    android:text="0.5 ★"
+                    android:textSize="12sp"
+                    android:gravity="center"
+                    android:padding="2dp"/>
+
+                <TextView
+                    android:text="Very High"
+                    android:textSize="12sp"
+                    android:gravity="center"
+                    android:padding="2dp"/>
+
+                <TextView
+                    android:text="17.78%"
+                    android:textSize="12sp"
+                    android:gravity="center"
+                    android:padding="2dp"/>
+
+                <TextView
+                    android:text="₹354 cr."
+                    android:textSize="12sp"
+                    android:gravity="center"
+                    android:padding="2dp"/>
+            </TableRow>
+            <TableRow android:padding="4dp">
+                <TextView
+                    android:text="AMZN"
+                    android:textColor="#000000"
+                    android:textSize="12sp"
+                    android:padding="2dp"/>
+
+                <TextView
+                    android:text="0.3 ★"
+                    android:textSize="12sp"
+                    android:gravity="center"
+                    android:padding="2dp"/>
+
+                <TextView
+                    android:text="Very High"
+                    android:textSize="12sp"
+                    android:gravity="center"
+                    android:padding="2dp"/>
+
+                <TextView
+                    android:text="15.78%"
+                    android:textSize="12sp"
+                    android:gravity="center"
+                    android:padding="2dp"/>
+
+                <TextView
+                    android:text="₹54.88 cr."
+                    android:textSize="12sp"
+                    android:gravity="center"
+                    android:padding="2dp"/>
+            </TableRow>
+            <TableRow android:padding="4dp">
+                <TextView
+                    android:text="JPM"
+                    android:textColor="#000000"
+                    android:textSize="12sp"
+                    android:padding="2dp"/>
+
+                <TextView
+                    android:text="0.4 ★"
+                    android:textSize="12sp"
+                    android:gravity="center"
+                    android:padding="2dp"/>
+
+                <TextView
+                    android:text="Very High"
+                    android:textSize="12sp"
+                    android:gravity="center"
+                    android:padding="2dp"/>
+
+                <TextView
+                    android:text="17.78%"
+                    android:textSize="12sp"
+                    android:gravity="center"
+                    android:padding="2dp"/>
+
+                <TextView
+                    android:text="₹79 cr."
+                    android:textSize="12sp"
+                    android:gravity="center"
+                    android:padding="2dp"/>
+            </TableRow>
+            <TableRow android:padding="4dp">
+                <TextView
+                    android:text="HGIK"
+                    android:textColor="#000000"
+                    android:textSize="12sp"
+                    android:padding="2dp"/>
+
+                <TextView
+                    android:text="0.5 ★"
+                    android:textSize="12sp"
+                    android:gravity="center"
+                    android:padding="2dp"/>
+
+                <TextView
+                    android:text="Very High"
+                    android:textSize="12sp"
+                    android:gravity="center"
+                    android:padding="2dp"/>
+
+                <TextView
+                    android:text="15%"
+                    android:textSize="12sp"
+                    android:gravity="center"
+                    android:padding="2dp"/>
+
+                <TextView
+                    android:text="₹132 cr."
+                    android:textSize="12sp"
+                    android:gravity="center"
+                    android:padding="2dp"/>
+            </TableRow>
+            <TableRow android:padding="4dp">
+                <TextView
+                    android:text="NKHI"
+                    android:textColor="#000000"
+                    android:textSize="12sp"
+                    android:padding="2dp"/>
+
+                <TextView
+                    android:text="0.2 ★"
+                    android:textSize="12sp"
+                    android:gravity="center"
+                    android:padding="2dp"/>
+
+                <TextView
+                    android:text="Very High"
+                    android:textSize="12sp"
+                    android:gravity="center"
+                    android:padding="2dp"/>
+
+                <TextView
+                    android:text="7%"
+                    android:textSize="12sp"
+                    android:gravity="center"
+                    android:padding="2dp"/>
+
+                <TextView
+                    android:text="₹5 cr."
+                    android:textSize="12sp"
+                    android:gravity="center"
+                    android:padding="2dp"/>
+            </TableRow>
+            <TableRow android:padding="4dp">
+                <TextView
+                    android:text="FTMLO"
+                    android:textColor="#000000"
+                    android:textSize="12sp"
+                    android:padding="2dp"/>
+
+                <TextView
+                    android:text="0.5 ★"
+                    android:textSize="12sp"
+                    android:gravity="center"
+                    android:padding="2dp"/>
+
+                <TextView
+                    android:text="Very High"
+                    android:textSize="12sp"
+                    android:gravity="center"
+                    android:padding="2dp"/>
+
+                <TextView
+                    android:text="45%"
+                    android:textSize="12sp"
+                    android:gravity="center"
+                    android:padding="2dp"/>
+
+                <TextView
+                    android:text="₹674 cr."
+                    android:textSize="12sp"
+                    android:gravity="center"
+                    android:padding="2dp"/>
+            </TableRow>
+            <TableRow android:padding="4dp">
+                <TextView
+                    android:text="MSFT"
+                    android:textColor="#000000"
+                    android:textSize="12sp"
+                    android:padding="2dp"/>
+
+                <TextView
+                    android:text="0.5 ★"
+                    android:textSize="12sp"
+                    android:gravity="center"
+                    android:padding="2dp"/>
+
+                <TextView
+                    android:text="Very High"
+                    android:textSize="12sp"
+                    android:gravity="center"
+                    android:padding="2dp"/>
+
+                <TextView
+                    android:text="19%"
+                    android:textSize="12sp"
+                    android:gravity="center"
+                    android:padding="2dp"/>
+
+                <TextView
+                    android:text="₹87 cr."
+                    android:textSize="12sp"
+                    android:gravity="center"
+                    android:padding="2dp"/>
+            </TableRow>
+
+        </TableLayout>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="About  MINOTAUR:"
+            android:textStyle="bold"
+            android:textSize="16sp"
+            android:textColor="#000000" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="MINOTAUR is an Asset Management Company (AMC) of the financial platform Groww. In March 2023, MINOTAUR acquired Indiabulls Housing Finance. MINOTAUR started working with a simple mission of fulfilling the investment goals of investors by offering mutual funds. It offers a wide range of financial products customised to meet the various needs of its investors. They focus on identifying investment opportunities where high growth aligns with strong fundamentals.
+
+MINOTAUR follows a customer-first approach, where their products are designed to meet an investor’s financial needs. Then, they focus on wealth creation. They believe in consistency over intensity. They pick securities that can easily deliver an investor with good returns to fulfil their financial needs. The firm highly believes in transparency. MINOTAUR keeps their customers updated with the performance of the fund, its goals, and strategy, along with the challenges. This can help an investor make informed investment decisions.
+
+MINOTAUR operates under the trusteeship of Greek's Trustee Limited and is sponsored by Nexon Technology Private Limited. It offers a diverse portfolio containing a wide range of investment schemes, including debt funds, hybrid funds, equity funds, and ETFs...."
+            android:textSize="14sp"
+            android:textColor="#444444" />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text=" Key Information"
+            android:textStyle="bold"
+            android:textSize="16sp"
+            android:textColor="#000000" />
+        <TableLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:stretchColumns="1"
+            android:shrinkColumns="1"
+            android:background="#FFFFFF"
+            android:divider="@android:color/darker_gray"
+            android:showDividers="middle">
+
+            <TableRow android:background="#F5F5F5" android:padding="6dp">
+                <TextView
+                    android:text="Founding date"
+                    android:textStyle="bold"
+                    android:textSize="14sp"
+                    android:textColor="#000000" />
+                <TextView
+                    android:text="AUGUST 2025"
+                    android:textSize="14sp"
+                    android:paddingStart="8dp"
+                    android:textColor="#000000" />
+            </TableRow>
+
+            <TableRow android:padding="6dp">
+                <TextView
+                    android:text="AMC Incorporation date"
+                    android:textStyle="bold"
+                    android:textSize="14sp"
+                    android:textColor="#000000" />
+                <TextView
+                    android:text="SEPTEMBER 10, 2025"
+                    android:textSize="14sp"
+                    android:paddingStart="8dp"
+                    android:textColor="#000000" />
+            </TableRow>
+
+            <TableRow android:background="#F5F5F5" android:padding="6dp">
+                <TextView
+                    android:text="Headquarters in"
+                    android:textStyle="bold"
+                    android:textSize="14sp"
+                    android:textColor="#000000" />
+                <TextView
+                    android:text="Bangalore"
+                    android:textSize="14sp"
+                    android:paddingStart="8dp"
+                    android:textColor="#000000" />
+            </TableRow>
+
+            <TableRow android:padding="6dp">
+                <TextView
+                    android:text="Name of the sponsors"
+                    android:textStyle="bold"
+                    android:textSize="14sp"
+                    android:textColor="#000000" />
+                <TextView
+                    android:text="Nexon Technology Private Limited"
+                    android:textSize="14sp"
+                    android:paddingStart="8dp"
+                    android:textColor="#000000" />
+            </TableRow>
+
+            <TableRow android:background="#F5F5F5" android:padding="6dp">
+                <TextView
+                    android:text="Trustee organisation"
+                    android:textStyle="bold"
+                    android:textSize="14sp"
+                    android:textColor="#000000" />
+                <TextView
+                    android:text="Greek's Trustee Limited"
+                    android:textSize="14sp"
+                    android:paddingStart="8dp"
+                    android:textColor="#000000" />
+            </TableRow>
+
+            <TableRow android:padding="6dp">
+                <TextView
+                    android:text="MD and CEO"
+                    android:textStyle="bold"
+                    android:textSize="14sp"
+                    android:textColor="#000000" />
+                <TextView
+                    android:text="Utkarsh Khinde"
+                    android:textSize="14sp"
+                    android:paddingStart="8dp"
+                    android:textColor="#000000" />
+            </TableRow>
+
+
+            <TableRow android:background="#F5F5F5" android:padding="6dp">
+                <TextView
+                    android:text="Investor Service Officer"
+                    android:textStyle="bold"
+                    android:textSize="14sp"
+                    android:textColor="#000000" />
+                <TextView
+                    android:text="Miss.Riya Kharude"
+                    android:textSize="14sp"
+                    android:paddingStart="8dp"
+                    android:textColor="#000000" />
+            </TableRow>
+
+            <TableRow android:padding="6dp">
+                <TextView
+                    android:text="Compliance Officer"
+                    android:textStyle="bold"
+                    android:textSize="14sp"
+                    android:textColor="#000000" />
+                <TextView
+                    android:text="Mr. Vivek Jangham"
+                    android:textSize="14sp"
+                    android:paddingStart="8dp"
+                    android:textColor="#000000" />
+            </TableRow>
+
+        </TableLayout>
+
+    </LinearLayout>
+</ScrollView>

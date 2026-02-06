@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trade Page</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+          font-family: "Segoe UI", Roboto, sans-serif;
+          background: #fff; /* Pure white background */
+          min-height: 100vh;
+          display: flex; justify-content: center; align-items: center;
+          padding: 1rem;
+          color: #0f172a;
+          transition: background 0.4s;
+        }
+        .trade-container {
+          width: 100%; max-width: 460px;
+          background: #fff;
+          padding: 2rem 1.25rem;
+          border-radius: 1.1rem;
+          box-shadow: 0 8px 28px rgba(30,58,138,0.09), 0 1px 3px rgba(16,22,36,0.06);
+          animation: fadeIn 0.5s;
+        }
+        .trade-header {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 1rem;
+          margin-bottom: 1.2rem;
+        }
+        .trade-icon {
+          width: 3rem; height: 3rem;
+          border-radius: 1rem;
+          display: flex; justify-content: center; align-items: center;
+          font-size: 1.6rem;
+          font-weight: bold;
+          background: #e0e7ef;
+          color: #2563eb;
+          transition: background 0.2s;
+        }
+        .trade-icon.buy { background: #def7ec; color: #16a34a; }
+        .trade-icon.sell { background: #fee2e2; color: #dc2626; }
+        h2 {
+          flex: 1;
+          text-align: left;
+          font-size: 1.5rem;
+          font-weight: bold;
+          margin-bottom: 0;
+          color: #1e3a8a;
+          background: none;
+          -webkit-background-clip: unset; -webkit-text-fill-color: unset;
+        }
+        .trade-details p {
+          margin-bottom: 0.35rem;
+          font-size: 1rem;
+        }
+        .trade-details strong {
+          color: #334155; font-weight: 600;
+        }
+        label {
+          display: block;
+          margin-top: 1.15rem;
+          font-weight: 600;
+          color: #475569;
+        }
+        input[type="number"], select {
+          width: 100%; padding: 0.7rem;
+          margin-top: 0.4rem;
+          border: 1px solid #cbd5e1;
+          border-radius: 0.44rem;
+          font-size: 1rem;
+          transition: border 0.3s, box-shadow 0.3s;
+          background: #f9fafb;
+        }
+        input:focus, select:focus {
+          border-color: #2563eb;
+          box-shadow: 0 0 0 2px rgba(37,99,235,0.09);
+          outline: none;
+          background: #fff;
+        }
+        .summary {
+          margin-top: 1.3rem;
+          padding: 0.75rem 0;
+          font-size: 1.18rem;
+          font-weight: bold;
+          color: #1d4ed8;
+          text-align: center;
+          border-radius: 0.6rem;
+          background: #f1f5f9;
+        }
+        .btn {
+          margin-top: 1.7rem; padding: 0.85rem 1rem;
+          width: 100%;
+          border: none; border-radius: 0.80rem;
+          font-size: 1.08rem; font-weight: bold;
+          cursor: pointer; transition: all 0.2s;
+          background: linear-gradient(90deg, #16a34a, #22c55e);
+          color: white;
+          box-shadow: 0 4px 10px rgba(34,197,94,0.13);
+        }
+        .btn:hover, .btn:focus {
+          background: linear-gradient(90deg, #15803d, #16a34a);
+          transform: translateY(-2px);
+          box-shadow: 0 6px 15px rgba(22,163,74,0.15);
+        }
+        .form-error {
+          display: none;
+          margin-top: 0.6rem;
+          color: #dc2626;
+          font-size: 0.95rem;
+          text-align: center;
+          font-weight: 600;
+        }
+        @keyframes fadeIn {
+          from { opacity: 0; transform: translateY(12px);}
+          to { opacity: 1; transform: translateY(0);}
+        }
+        @media (max-width:600px) {
+          .trade-container { padding: 1rem 0.5rem; }
+          .trade-header { flex-direction: column; gap: 0.57rem; align-items: stretch;}
+          h2 { text-align: center; }
+        }
+    </style>
+</head>
+<body>
+<div class="trade-container">
+    <div class="trade-header">
+        <div id="tradeIcon" class="trade-icon">T</div>
+        <h2 id="tradeTitle">Trade</h2>
+    </div>
+    <div class="trade-details">
+        <p><strong>Stock:</strong> <span id="stockName"></span> (<span id="stockSymbol"></span>)</p>
+        <p><strong>Price per unit:</strong> $<span id="stockPrice"></span></p>
+        <p><strong>Action:</strong> <span id="tradeAction"></span></p>
+    </div>
+    <form id="tradeForm" autocomplete="off">
+        <label for="quantity">Quantity</label>
+        <input type="number" id="quantity" name="quantity" min="1" step="1" required placeholder="Enter number of shares">
+
+        <label for="payment">Payment Method</label>
+        <select id="payment" name="payment" required>
+            <option value="">Select Payment</option>
+            <option value="upi">UPI</option>
+            <option value="card">Credit/Debit Card</option>
+            <option value="netbanking">Net Banking</option>
+            <option value="wallet">Wallet</option>
+        </select>
+
+        <div class="summary">
+            Total: $<span id="totalPrice">0</span>
+        </div>
+        <div class="form-error" id="formError"></div>
+
+        <button type="submit" class="btn" aria-label="Confirm Order">✅ Confirm Order</button>
+    </form>
+</div>
+
+<script>
+    function getQueryParam(param) {
+      let urlParams = new URLSearchParams(window.location.search);
+      return urlParams.get(param);
+    }
+    // Fill in trade info from query params
+    const symbol = getQueryParam('symbol') || '';
+    const name   = getQueryParam('name')   || '';
+    const price  = parseFloat(getQueryParam('price')) || 0;
+    const action = (getQueryParam('action') || '').toLowerCase();
+
+    document.getElementById('stockSymbol').textContent = symbol;
+    document.getElementById('stockName').textContent   = name;
+    document.getElementById('stockPrice').textContent  = price.toFixed(2);
+    document.getElementById('tradeAction').textContent = action ? action.charAt(0).toUpperCase() + action.slice(1) : '';
+
+    // Icon and title
+    document.getElementById('tradeTitle').textContent  = `${action.charAt(0).toUpperCase() + action.slice(1)} ${symbol}`;
+    const tradeIcon = document.getElementById('tradeIcon');
+    tradeIcon.textContent = symbol ? symbol.charAt(0).toUpperCase() : 'T';
+    tradeIcon.classList.remove('buy', 'sell');
+    if (action === 'buy') { tradeIcon.classList.add('buy'); }
+    else if (action === 'sell') { tradeIcon.classList.add('sell'); }
+
+    // Live total calculation
+    const quantityInput = document.getElementById('quantity');
+    const totalPriceEl  = document.getElementById('totalPrice');
+    quantityInput.addEventListener('input', function() {
+      const qty = parseInt(quantityInput.value, 10) || 0;
+      totalPriceEl.textContent = (qty * price).toFixed(2);
+    });
+
+    // Form validation helper
+    function showError(msg) {
+      const err = document.getElementById('formError');
+      err.textContent = msg;
+      err.style.display = 'block';
+    }
+    function hideError() {
+      const err = document.getElementById('formError');
+      err.style.display = 'none';
+    }
+
+    // Handle form submit
+    document.getElementById('tradeForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      hideError();
+      const qty = parseInt(quantityInput.value, 10);
+      const payment = document.getElementById('payment').value;
+      if (!qty || qty < 1) {
+        showError("Please enter a valid quantity.");
+        quantityInput.focus();
+        return;
+      }
+      if (!payment) {
+        showError("Please select a payment method.");
+        document.getElementById('payment').focus();
+        return;
+      }
+      const total = (qty * price).toFixed(2);
+
+      window.setTimeout(function(){
+        alert(`✅ Order Confirmed!\n${action.toUpperCase()} ${qty} x ${symbol} (${name}) @ $${price.toFixed(2)} each\nTotal: $${total}\nPayment: ${payment}`);
+      }, 250);
+
+      if (window.AndroidInterface) {
+        AndroidInterface.onConfirmTrade(symbol, name, price, action, qty, payment);
+      }
+    });
+</script>
+</body>
+</html>

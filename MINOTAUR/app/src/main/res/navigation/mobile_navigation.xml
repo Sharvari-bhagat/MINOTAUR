@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/mobile_navigation"
+    app:startDestination="@+id/nav_home">
+
+    <!-- 🔹 Signup Fragment -->
+    <fragment
+        android:id="@+id/nav_signup"
+        android:name="com.example.minotaur.ui.signup.signupFragment"
+        android:label="Signup"
+        tools:layout="@layout/fragment_signup" >
+
+        <!-- Signup → Login -->
+        <action
+            android:id="@+id/action_signupFragment_to_loginFragment"
+            app:destination="@id/nav_login" />
+    </fragment>
+
+    <!-- 🔹 Login Fragment -->
+    <fragment
+        android:id="@+id/nav_login"
+        android:name="com.example.minotaur.ui.login.loginFragment"
+        android:label="Login"
+        tools:layout="@layout/fragment_login" >
+
+        <!-- Login → Signup -->
+        <action
+            android:id="@+id/action_loginFragment_to_signupFragment"
+            app:destination="@id/nav_signup" />
+    </fragment>
+
+    <!-- 🔹 Home Fragment -->
+    <fragment
+        android:id="@+id/nav_home"
+        android:name="com.example.minotaur.ui.home.HomeFragment"
+        android:label="@string/menu_home"
+        tools:layout="@layout/fragment_home" />
+
+    <!-- 🔹 Stock Fragment
+    <fragment
+        android:id="@+id/nav_stock"
+        android:name="com.example.minotaur.ui.stock.StockActivity"
+        android:label="@string/menu_stockchart"
+        tools:layout="@layout/fragment_stock" />
+-->
+
+    <!-- 🔹 Calculator Fragment -->
+    <!-- 🔹 Calculator Fragment
+    <fragment
+        android:id="@+id/nav_calculator"
+        android:name="com"
+        android:label="@string/menu_calculator"
+        tools:layout="@layout/fragment_calculater" />
+
+-->
+
+    <!-- 🔹 Profile Fragment -->
+    <fragment
+        android:id="@+id/nav_profile"
+        android:name="com.example.minotaur.ui.profile.ProfileFragment"
+        android:label="@string/menu_profile"
+        tools:layout="@layout/fragment_profile"/>
+
+
+
+<!--
+    <fragment
+        android:id="@+id/nav_stockList"
+        android:name="com.example.minotaur.ui.stock.stockFragment"
+        android:label="Stock Chart"
+        tools:layout="@layout/fragment_stock_list" />
+-->
+    <fragment
+        android:id="@+id/nav_stockList"
+        android:name="com.example.minotaur.ui.stockList.stockList"
+        android:label="@string/menu_stocklist"
+        tools:layout="@layout/fragment_stocklist" />
+
+    <fragment
+        android:id="@+id/editProfileFragment"
+        android:name=" com.example.minotaur.ui.profile.EditProfileActivity"
+        android:label="Edit Profile"
+        tools:layout="@layout/fragment_edit_profile"/>
+
+
+
+</navigation>
